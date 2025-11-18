@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>DTL - Diseño arquitectónico, construcción y acabados premium para tiendas en Chile</title>
+  <meta name="description" content="Conoce DTL, expertos en diseño arquitectónico, construcción de tiendas, y acabados de paredes premium para marcas reconocidas como Adidas, Reifstore y más. Transformamos ideas en experiencias únicas."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --primary-color: #00BCD4;
+      --primary-button-text-color: #FFFFFF;
+      --primary-button-hover-bg-color: #008C9E;
+      --primary-button-hover-text-color: #FFFFFF;
+      --secondary-button-bg-color: #FFFFFF;
+      --secondary-button-text-color: #333333;
+      --secondary-button-hover-bg-color: #F8F9FA;
+      --secondary-button-hover-text-color: #444444;
+      --accent-color: #00796B;
+      --accent2-color: #4CAF50;
+      --accent3-color: #F57C00;
+      --accent4-color: #E64A19;
+      --dark-text-color: #0A0A0A;
+      --gray-text-color: #4A5568;
+      --light-text-color: #FAFAFA;
+      --dark-border-color: #424242;
+      --light-border-color: #BDBDBD;
+      --dark-background-color: #0A0A0A;
+      --light-background-color: #E0F7FA;
+      --medium-background-color: #B2EBF2;
+      --button-padding-x: 16px;
+      --button-padding-y: 8px;
+      --font-family-body: 'Inter', sans-serif;
+      --font-family-heading: 'Space Grotesk', sans-serif;
+      --button-rounded-radius: 8px;
+    }
+
+    /* Smooth scrolling para toda la página */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body { font-family: var(--font-family-body); }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-family-heading); }
+
+    /* ===========================
+       Botón flotante de WhatsApp
+       =========================== */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 40px;
+      right: 40px;
+      background-color: #25d366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 15px rgba(37, 211, 102, 0.4);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      animation: pulseWhatsapp 2s infinite;
+    }
+    .whatsapp-float:hover {
+      background-color: #20ba5a;
+      box-shadow: 2px 2px 25px rgba(37, 211, 102, 0.7);
+      transform: scale(1.1);
+    }
+    @keyframes pulseWhatsapp {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ===========================
+       Ajustes específicos HERO
+       - Evita corte en móvil
+       - Control de tipografías
+       =========================== */
+    @media (max-width: 640px) {
+      /* Leve mayor altura para que la imagen y el texto respiren */
+      #inicio { min-height: 120vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER
+     - Barra fija con logo y navegación
+========================================================= -->
+<header class="fixed top-0 left-0 right-0 bg-[var(--dark-background-color)] z-50 border-b border-[var(--primary-color)] border-opacity-20">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="flex items-center justify-between h-28">
+      <!-- Logo con fondo (enlaza a home) -->
+      <a href="/" class="flex items-center rounded-xl px-4 py-2">
+        <img src="assets/images/logo-dtl.jpg" alt="DTL Logo" class="h-20">
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav class="hidden lg:flex items-center space-x-8">
+        <a href="#proyectos" class="text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium text-lg">Proyectos</a>
+        <a href="#servicios" class="text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium text-lg">Servicios</a>
+        <a href="#clientes" class="text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium text-lg">Clientes</a>
+        <a href="#contacto" class="text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium text-lg">Contacto</a>
+        <a href="#contacto" class="bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] text-white px-8 py-4 rounded-xl hover:shadow-2xl hover:shadow-[var(--primary-color)] hover:shadow-opacity-50 transition-all duration-300 font-bold text-lg transform hover:scale-105">
+          Iniciar Proyecto
+        </a>
+      </nav>
+
+      <!-- Botón menú móvil (solo icono) -->
+      <button id="mobile-menu-toggle" class="lg:hidden text-white focus:outline-none" aria-label="Abrir menú">
+        <i class="fas fa-bars text-3xl"></i>
+      </button>
+    </div>
+
+    <!-- Navegación móvil (desplegable) -->
+    <nav id="mobile-menu" class="hidden lg:hidden pb-6 space-y-4">
+      <a href="#proyectos" class="block text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-800">Proyectos</a>
+      <a href="#servicios" class="block text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-800">Servicios</a>
+      <a href="#clientes" class="block text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-800">Clientes</a>
+      <a href="#contacto" class="block text-white hover:text-[var(--primary-color)] transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-800">Contacto</a>
+      <a href="#contacto" class="block bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] text-white px-8 py-4 rounded-xl font-bold text-lg text-center mt-4">
+        Iniciar Proyecto
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- =========================================================
+     HERO
+     - Imagen de fondo + overlay + titular
+     - Ajustado para no cortarse en móvil
+========================================================= -->
+<section id="inicio" class="relative min-h-[110vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-28">
+  <!-- Fondo con overlay -->
+  <div class="absolute inset-0 z-0">
+    <img src="assets/images/hero-building.jpg"
+         alt="Modern building exterior"
+         class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[var(--dark-background-color)] via-[var(--dark-background-color)] to-transparent"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="container mx-auto px-4 lg:px-8 relative z-10">
+    <div class="max-w-5xl">
+      <!-- Titular principal (clases corregidas + responsive) -->
+      <h1 class="font-[var(--font-family-heading)] text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-white mb-6 sm:mb-8 leading-[1.15] tracking-tight">
+        Transformamos espacios en
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent2-color)]">experiencias únicas</span>
+      </h1>
+
+      <!-- Subtítulo (tamaño responsive) -->
+      <p class="text-base sm:text-lg md:text-2xl lg:text-4xl text-[var(--light-text-color)] mb-8 sm:mb-12 leading-relaxed max-w-3xl font-light">
+        Diseño arquitectónico y construcción premium para las marcas más exigentes de Chile
+      </p>
+
+      <!-- Señales de confianza -->
+      <div class="flex flex-wrap items-center gap-6 sm:gap-8 mb-10 sm:mb-12">
+        <div class="flex items-center gap-4 text-white backdrop-blur-sm bg-white bg-opacity-10 px-5 sm:px-6 py-4 rounded-2xl">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[var(--primary-color)] to-[var(--accent-color)] rounded-xl flex items-center justify-center">
+            <i class="fas fa-check-circle text-2xl sm:text-3xl text-white"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold">50+</div>
+            <div class="text-sm sm:text-lg text-gray-200">Proyectos</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-white backdrop-blur-sm bg-white bg-opacity-10 px-5 sm:px-6 py-4 rounded-2xl">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[var(--accent2-color)] to-[var(--accent-color)] rounded-xl flex items-center justify-center">
+            <i class="fas fa-award text-2xl sm:text-3xl text-white"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold">15+</div>
+            <div class="text-sm sm:text-lg text-gray-200">Marcas Premium</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-white backdrop-blur-sm bg-white bg-opacity-10 px-5 sm:px-6 py-4 rounded-2xl">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[var(--accent3-color)] to-[var(--accent4-color)] rounded-xl flex items-center justify-center">
+            <i class="fas fa-users text-2xl sm:text-3xl text-white"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold">10</div>
+            <div class="text-sm sm:text-lg text-gray-200">Años Experiencia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones CTA -->
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+        <a href="#proyectos" class="inline-flex items-center justify-center bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] text-white px-8 sm:px-10 py-4 sm:py-6 rounded-2xl hover:shadow-2xl hover:shadow-[var(--primary-color)] transition-all duration-300 font-bold text-lg sm:text-xl transform hover:scale-105 group">
+          Ver Nuestros Proyectos
+          <i class="fas fa-arrow-right ml-3 text-xl sm:text-2xl group-hover:translate-x-2 transition-transform"></i>
+        </a>
+        <a href="#contacto" class="inline-flex items-center justify-center bg-white text-[var(--dark-text-color)] px-8 sm:px-10 py-4 sm:py-6 rounded-2xl hover:bg-gray-100 transition-all duration-300 font-bold text-lg sm:text-xl shadow-2xl transform hover:scale-105">
+          Consulta Gratuita
+        </a>
+      </div>
+
+      <!-- Microcopy -->
+      <p class="text-sm sm:text-base md:text-lg text-gray-400 mt-4 sm:mt-6 flex items-center gap-2">
+        <i class="fas fa-shield-alt text-[var(--primary-color)]"></i>
+        Sin compromiso • Respuesta en 24 horas
+      </p>
+    </div>
+  </div>
+
+  <!-- Indicador scroll -->
+  <div class="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 z-10">
+    <div class="flex flex-col items-center gap-2 sm:gap-3 text-white opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+      <span class="text-xs sm:text-base font-medium">Descubre más</span>
+      <i class="fas fa-chevron-down animate-bounce text-xl sm:text-2xl"></i>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVICIOS
+========================================================= -->
+<section id="servicios" class="py-20 lg:py-32 bg-white">
+  <div class="container mx-auto px-4 lg:px-8">
+    <!-- Título de sección -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-[var(--font-family-heading)] text-5xl lg:text-6xl font-bold text-[var(--dark-text-color)] mb-6">
+        Servicios de <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)]">Excelencia</span>
+      </h2>
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed">
+        Desde el concepto inicial hasta la entrega final, ofrecemos soluciones integrales para espacios comerciales que combinan innovación, precisión y calidad de diseño
+      </p>
+    </div>
+
+    <!-- Grid de servicios -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Servicio 1 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--primary-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--primary-color)] to-[var(--accent-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-drafting-compass text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Diseño Arquitectónico</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Creamos espacios comerciales funcionales y estéticamente impactantes que reflejan la identidad de tu marca</p>
+      </div>
+
+      <!-- Servicio 2 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--accent-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--accent-color)] to-[var(--accent2-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-hard-hat text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Construcción de Tiendas Retail</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Gestión integral de proyectos de construcción con plazos garantizados y estándares de calidad superiores</p>
+      </div>
+
+      <!-- Servicio 3 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--accent2-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--accent2-color)] to-[var(--primary-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-paint-roller text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Acabados Premium</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Revestimientos de pared de lujo y detalles de alta calidad que elevan la experiencia del cliente</p>
+      </div>
+
+      <!-- Servicio 4 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--accent3-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--accent3-color)] to-[var(--accent4-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-tasks text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Gestión de Proyectos</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Coordinación completa desde la planificación hasta la entrega, asegurando resultados excepcionales</p>
+      </div>
+
+      <!-- Servicio 5 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duración-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--primary-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--primary-color)] to-[var(--accent-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-store text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Implementación de Marca</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Traducimos la identidad visual de tu marca en espacios físicos memorables y coherentes</p>
+      </div>
+
+      <!-- Servicio 6 -->
+      <div class="group bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl p-10 hover:shadow-2xl transition-all duración-500 transform hover:-translate-y-3 border-2 border-transparent hover:border-[var(--accent-color)]">
+        <div class="w-20 h-20 bg-gradient-to-br from-[var(--accent-color)] to-[var(--accent2-color)] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <i class="fas fa-tools text-4xl text-white"></i>
+        </div>
+        <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-[var(--dark-text-color)] mb-4">Mantenimiento y Soporte</h3>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">Servicios continuos de mantenimiento para garantizar que tus espacios se mantengan impecables</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROYECTOS
+========================================================= -->
+<section id="proyectos" class="py-20 lg:py-32 bg-[var(--dark-background-color)] relative overflow-hidden">
+  <!-- Elementos decorativos -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[var(--primary-color)] rounded-full opacity-10 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-[var(--accent-color)] rounded-full opacity-10 blur-3xl"></div>
+
+  <div class="container mx-auto px-4 lg:px-8 relative z-10">
+    <!-- Título -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-[var(--font-family-heading)] text-5xl lg:text-6xl font-bold text-white mb-6">
+        Proyectos que <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent2-color)]">Inspiran</span>
+      </h2>
+      <p class="text-xl lg:text-2xl text-gray-400 leading-relaxed">Espacios comerciales diseñados y construidos con precisión para marcas líderes</p>
+    </div>
+
+    <!-- Grid de proyectos -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Proyecto 1 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-adidas.jpg" alt="Luxury interior" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Adidas Store</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Diseño interior y construcción completa</p>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-reifstore.jpg" alt="Modern interior" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Reifstore</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Acabados premium y diseño arquitectónico</p>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-under-armour.jpg" alt="Spacious interior" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Under Armour</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Espacio comercial moderno y funcional</p>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-boutique.jpg" alt="Luxury wallpaper" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Boutique Premium</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Revestimientos de pared de lujo</p>
+        </div>
+      </div>
+
+      <!-- Proyecto 5 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-store-concept.jpg" alt="Wood panels" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Store Concept</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Panelería de madera premium</p>
+        </div>
+      </div>
+
+      <!-- Proyecto 6 -->
+      <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer shadow-xl hover:shadow-2xl transition-shadow">
+        <img src="assets/images/proyecto-retail-chain.jpg" alt="Warehouse materials" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-background-color)] via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <h3 class="font-[var(--font-family-heading)] text-3xl font-bold text-white mb-3">Retail Chain</h3>
+          <p class="text-lg text-gray-300 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Soluciones integrales de construcción</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CLIENTES
+========================================================= -->
+<section id="clientes" class="py-20 lg:py-32 bg-white">
+  <div class="container mx-auto px-4 lg:px-8">
+    <!-- Título -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="font-[var(--font-family-heading)] text-5xl lg:text-6xl font-bold text-[var(--dark-text-color)] mb-6">
+        Confían en <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)]">Nosotros</span>
+      </h2>
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed">
+        Trabajamos con las marcas retail más importantes de Chile, transformando sus visiones en espacios comerciales excepcionales
+      </p>
+    </div>
+
+    <!-- Métricas -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+      <div class="text-center p-8 bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+        <div class="text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] mb-3">50+</div>
+        <div class="text-xl text-[var(--dark-text-color)] font-semibold">Proyectos Completados</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+        <div class="text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent2-color)] to-[var(--accent-color)] mb-3">15+</div>
+        <div class="text-xl text-[var(--dark-text-color)] font-semibold">Marcas Premium</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+        <div class="text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent3-color)] to-[var(--accent4-color)] mb-3">10</div>
+        <div class="text-xl text-[var(--dark-text-color)] font-semibold">Años de Experiencia</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-[var(--light-background-color)] to-white rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+        <div class="text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent2-color)] mb-3">100%</div>
+        <div class="text-xl text-[var(--dark-text-color)] font-semibold">Satisfacción de Clientes</div>
+      </div>
+    </div>
+
+    <!-- Logos -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
+      <div class="flex items-center justify-center p-6 bg-[var(--light-background-color)] rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-center">
+          <i class="fas fa-store text-5xl text-[var(--dark-text-color)] mb-2"></i>
+          <div class="text-sm font-semibold text-[var(--dark-text-color)]">Adidas</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-6 bg-[var(--light-background-color)] rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-center">
+          <i class="fas fa-shopping-bag text-5xl text-[var(--dark-text-color)] mb-2"></i>
+          <div class="text-sm font-semibold text-[var(--dark-text-color)]">Reifstore</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-6 bg-[var(--light-background-color)] rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-center">
+          <i class="fas fa-tshirt text-5xl text-[var(--dark-text-color)] mb-2"></i>
+          <div class="text-sm font-semibold text-[var(--dark-text-color)]">Under Armour</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-6 bg-[var(--light-background-color)] rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-center">
+          <i class="fas fa-crown text-5xl text-[var(--dark-text-color)] mb-2"></i>
+          <div class="text-sm font-semibold text-[var(--dark-text-color)]">Premium Brand</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-6 bg-[var(--light-background-color)] rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-center">
+          <i class="fas fa-gem text-5xl text-[var(--dark-text-color)] mb-2"></i>
+          <div class="text-sm font-semibold text-[var(--dark-text-color)]">Luxury Retail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACTO (CTA + Formulario)
+========================================================= -->
+<section id="contacto" class="py-20 lg:py-32 bg-gradient-to-br from-[#002b2e] to-[#013a3e] text-white">
+  <div class="container mx-auto px-4 lg:px-8 grid md:grid-cols-2 gap-16 items-center">
+    <!-- Info izquierda -->
+    <div>
+      <h2 class="text-5xl font-[var(--font-family-heading)] font-bold mb-6">
+        ¿Listo para <span class="text-[var(--primary-color)]">Transformar</span> tu Espacio?
+      </h2>
+      <p class="text-lg text-gray-300 mb-10">
+        Contáctanos hoy y descubre cómo podemos hacer realidad tu visión comercial con diseño excepcional y construcción de calidad superior.
+      </p>
+
+      <div class="space-y-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-[var(--primary-color)] bg-opacity-20 rounded-xl flex items-center justify-center text-[var(--primary-color)] text-2xl">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg">Ubicación</h4>
+            <p class="text-gray-300">Santiago, Chile</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-green-600 bg-opacity-20 rounded-xl flex items-center justify-center text-green-400 text-2xl">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg">Email</h4>
+            <p class="text-gray-300">contacto@dtl.cl</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-orange-600 bg-opacity-20 rounded-xl flex items-center justify-center text-orange-400 text-2xl">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg">Teléfono</h4>
+            <p class="text-gray-300">+56 9 9999 9999</p>
+          </div>
+        </div>
+
+        <div class="mt-8 p-6 bg-white bg-opacity-10 rounded-2xl backdrop-blur-sm">
+          <h4 class="font-semibold text-lg mb-3 flex items-center gap-2"><i class="fas fa-clock text-[var(--primary-color)]"></i> Horario de Atención</h4>
+          <p class="text-gray-300">Lunes - Viernes: <span class="float-right">9:00 - 18:00</span></p>
+          <p class="text-gray-300">Sábado: <span class="float-right">10:00 - 14:00</span></p>
+          <p class="text-gray-300">Domingo: <span class="float-right">Cerrado</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario derecha -->
+    <div class="bg-white rounded-2xl shadow-2xl p-10 text-gray-800">
+      <h3 class="text-3xl font-bold mb-4">Solicita una Consulta</h3>
+      <p class="text-gray-500 mb-8">Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas</p>
+
+      <form class="space-y-6">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Nombre Completo *</label>
+          <input type="text" placeholder="Juan Pérez" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[var(--primary-color)] outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+          <input type="email" placeholder="juan@empresa.cl" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[var(--primary-color)] outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Teléfono</label>
+          <input type="tel" placeholder="+56 9 1234 5678" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[var(--primary-color)] outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Mensaje *</label>
+          <textarea placeholder="Cuéntanos sobre tu proyecto..." rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[var(--primary-color)] outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2">
+          Enviar Consulta <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-400 mt-4">Tus datos están protegidos y no serán compartidos con terceros</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="bg-[#0A0A0A] text-gray-300 py-16">
+  <div class="container mx-auto px-4 lg:px-8 grid md:grid-cols-4 gap-12">
+    <!-- Logo + descripción -->
+    <div>
+      <img src="assets/images/logo-dtl.jpg" alt="DTL Logo" class="h-16 mb-6">
+      <p class="text-sm leading-relaxed mb-6">
+        Especialistas en diseño arquitectónico, construcción de tiendas retail y acabados premium para marcas líderes en Chile.
+      </p>
+      <div class="flex space-x-4">
+        <a href="#" class="text-[var(--primary-color)] hover:scale-110 transition-transform"><i class="fab fa-facebook text-2xl"></i></a>
+        <a href="#" class="text-[var(--primary-color)] hover:scale-110 transition-transform"><i class="fab fa-instagram text-2xl"></i></a>
+        <a href="#" class="text-[var(--primary-color)] hover:scale-110 transition-transform"><i class="fab fa-linkedin text-2xl"></i></a>
+      </div>
+    </div>
+
+    <!-- Enlaces rápidos -->
+    <div>
+      <h4 class="text-white text-xl font-bold mb-4">Enlaces Rápidos</h4>
+      <ul class="space-y-2">
+        <li><a href="#inicio" class="hover:text-[var(--primary-color)] transition">Inicio</a></li>
+        <li><a href="#proyectos" class="hover:text-[var(--primary-color)] transition">Proyectos</a></li>
+        <li><a href="#servicios" class="hover:text-[var(--primary-color)] transition">Servicios</a></li>
+        <li><a href="#clientes" class="hover:text-[var(--primary-color)] transition">Clientes</a></li>
+        <li><a href="#contacto" class="hover:text-[var(--primary-color)] transition">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Servicios -->
+    <div>
+      <h4 class="text-white text-xl font-bold mb-4">Servicios</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-[var(--primary-color)] transition">Diseño Arquitectónico</a></li>
+        <li><a href="#" class="hover:text-[var(--primary-color)] transition">Construcción Retail</a></li>
+        <li><a href="#" class="hover:text-[var(--primary-color)] transition">Acabados Premium</a></li>
+        <li><a href="#" class="hover:text-[var(--primary-color)] transition">Gestión de Proyectos</a></li>
+        <li><a href="#" class="hover:text-[var(--primary-color)] transition">Mantenimiento</a></li>
+      </ul>
+    </div>
+
+    <!-- Contacto -->
+    <div>
+      <h4 class="text-white text-xl font-bold mb-4">Contacto</h4>
+      <ul class="space-y-3">
+        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-[var(--primary-color)]"></i> Santiago, Chile</li>
+        <li class="flex items-center gap-3"><i class="fas fa-envelope text-[var(--primary-color)]"></i> contacto@dtl.cl</li>
+        <li class="flex items-center gap-3"><i class="fas fa-phone text-[var(--primary-color)]"></i> +56 9 9999 9999</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Línea inferior -->
+  <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+    © 2025 DTL. Todos los derechos reservados. |
+    <a href="#" class="hover:text-[var(--primary-color)]">Política de Privacidad</a> |
+    <a href="#" class="hover:text-[var(--primary-color)]">Términos de Servicio</a>
+  </div>
+</footer>
+
+<!-- =========================================================
+     BOTÓN WHATSAPP (colocado al final del body)
+========================================================= -->
+<a
+  href="https://wa.me/56999999999?text=Hola%20DTL,%20quiero%20m%C3%A1s%20informaci%C3%B3n"
+  target="_blank"
+  class="whatsapp-float"
+  title="Chatea con nosotros"
+  aria-label="Abrir WhatsApp"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- JS para menú móvil y smooth scrolling mejorado -->
+<script>
+  // Menú móvil
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  
+  if (toggle && menu) {
+    // Abrir/cerrar menú
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+    
+    // Cerrar menú cuando se hace clic en un enlace
+    const menuLinks = menu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+      });
+    });
+    
+    // Cerrar menú al hacer clic fuera de él
+    document.addEventListener('click', (e) => {
+      if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  }
+  
+  // Smooth scrolling mejorado para navegadores que no lo soporten nativamente
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
